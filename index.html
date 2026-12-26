@@ -274,3 +274,20 @@ box.id='cfg';sm.textContent='⚙️';sm.setAttribute('aria-label','Settings');
 <script>
 box.id='cfg';sm.textContent='⚙️';sm.setAttribute('aria-label','Settings');
 </script>
+<script>
+let on=false,hold=false,lock=null;
+const oldVoice=voice;
+voice=async t=>{hold=true;try{if(rec)rec.abort();await oldVoice(t)}finally{setTimeout(()=>hold=false,800)}};
+listen=()=>{
+ if(!live||on||busy||hold||window.speechSynthesis?.speaking||!player.paused)return;
+ const R=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!R){stop();add('Is browser mein mic wala feature nahi hai.');return}
+ rec=new R();rec.lang='hi-IN';
+ rec.onresult=e=>{const x=e.results[0][0].transcript;if(/call band|कॉल बंद/i.test(x))return stop();$('q').value=x;send()};
+ rec.onerror=e=>{if(['not-allowed','service-not-allowed','audio-capture'].includes(e.error)){stop();add('Mic ki permission on kijiye.')}};
+ rec.onend=()=>on=false;
+ try{rec.start();on=true;$('mic').textContent='⏹️'}catch(e){}
+};
+setInterval(listen,700);
+$('mic').addEventListener('click',async()=>{try{if(live)lock=await navigator.wakeLock.request('screen');else if(lock)lock.release()}catch(e){}});
+</script>
