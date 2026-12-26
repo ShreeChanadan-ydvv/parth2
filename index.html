@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Parth</title>
+<link rel="manifest" href="manifest.json">
+<meta name="claude:search" content="A voice-enabled personal assistant and BPSC study helper in Hinglish, with tabs for chat, a topic-wise syllabus checklist and a three-year plan. Chat by typing or voice, keep a to-do list and set timers. Norse-storm theme with a glowing Mjölnir hammer, chat bubbles, quick-command chips and a rounded input bar.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Rajdhani:wght@500;700&display=swap">
+<style>
+:root{--bg:#eef5f8;--card:#fff;--ink:#0d2430;--mut:#55707d;--acc:#00708f;--on:#fff;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#061219;--card:#0e222d;--ink:#e3f4fa;--mut:#8fb0be;--acc:#52d6f4;--on:#04202a;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#061219;--card:#0e222d;--ink:#e3f4fa;--mut:#8fb0be;--acc:#52d6f4;--on:#04202a;color-scheme:dark}
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:inherit}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:34rem;height:100%;margin:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
+header{display:flex;align-items:center;gap:12px}
+.ring{width:44px;height:44px;border-radius:50%;border:4px double var(--acc);box-shadow:0 0 14px var(--acc)}
+h1{margin:0;font-size:1.4rem}
+#tasks{max-height:28%;overflow:auto;margin:0;padding:0;list-style:none;flex:none}
+#tasks label{display:flex;gap:8px;padding:4px 0}
+#log{flex:1;overflow:auto;display:flex;flex-direction:column;gap:8px}
+.m{background:var(--card);padding:8px 12px;border-radius:12px;max-width:88%;white-space:pre-wrap;overflow-wrap:anywhere}
+.u{align-self:flex-end;background:var(--acc);color:var(--on)}
+.bar{display:flex;gap:6px}
+input[type=text]{flex:1;min-width:0;font:inherit;padding:10px;border-radius:10px;border:1px solid var(--mut);background:var(--card);color:var(--ink)}
+button{font:inherit;border:0;border-radius:10px;padding:10px 14px;background:var(--acc);color:var(--on)}
+.opt{color:var(--mut);font-size:.9rem}
+body{background:radial-gradient(circle at 50% -10%,color-mix(in srgb,var(--acc) 24%,transparent),transparent 55%) var(--bg)}
+header{flex-direction:column;gap:6px;padding:6px 0}
+.ring{width:76px;height:76px;border:2px solid var(--acc);background:radial-gradient(circle,#fff 0 9%,var(--acc) 16% 28%,transparent 31%),repeating-conic-gradient(var(--acc) 0 20deg,transparent 20deg 36deg);box-shadow:0 0 24px color-mix(in srgb,var(--acc) 60%,transparent),inset 0 0 0 7px var(--bg)}
+body:has(.wait) .ring{animation:spin 2s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.ring{animation:none!important}}
+h1{font-weight:300;letter-spacing:.3em;margin-right:-.3em}
+#tasks label{background:var(--card);padding:8px 12px;margin-bottom:6px;border-radius:10px;border-left:3px solid var(--acc)}
+.m{border-radius:18px 18px 18px 4px;border:1px solid color-mix(in srgb,var(--acc) 25%,transparent)}
+.u{border-radius:18px 18px 4px 18px}
+.chips{display:flex;gap:6px;overflow-x:auto;flex:none}
+.chips button{background:transparent;color:var(--acc);border:1px solid var(--acc);border-radius:99px;padding:6px 12px;white-space:nowrap;font-size:.9rem}
+.bar{background:var(--card);padding:6px;border-radius:99px;border:1px solid color-mix(in srgb,var(--acc) 45%,transparent)}
+.bar input[type=text]{border:0;background:transparent}
+.bar button{border-radius:99px}
+#mic{background:transparent}
+button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){
+.ring{animation:spin 12s linear infinite,glow 2.4s ease-in-out infinite}
+body:has(.wait) .ring{animation:spin 1.2s linear infinite,glow .8s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 46px var(--acc),inset 0 0 0 7px var(--bg)}}
+.m{animation:pop .3s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.95)}}
+.wait{animation:blink 1s ease-in-out infinite}
+@keyframes blink{50%{opacity:.4}}
+button{transition:transform .15s}
+button:active{transform:scale(.92)}
+}
+:root:root{--bg:#e9edf6;--card:#fff;--ink:#141b33;--mut:#566080;--acc:#3452c4;--on:#fff}
+@media (prefers-color-scheme:dark){:root:root:not([data-theme=light]){--bg:#0a0e1d;--card:#161d36;--ink:#eaefff;--mut:#9aa6cc;--acc:#8fb4ff;--on:#0a1030}}
+:root:root[data-theme=dark]{--bg:#0a0e1d;--card:#161d36;--ink:#eaefff;--mut:#9aa6cc;--acc:#8fb4ff;--on:#0a1030}
+.ham{filter:drop-shadow(0 0 8px var(--acc));transform-origin:50% 10%}
+h1{font-family:Georgia,serif}
+@media (prefers-reduced-motion:no-preference){
+.ham{animation:zap 3s infinite}
+@keyframes zap{0%,86%,92%,100%{filter:drop-shadow(0 0 8px var(--acc))}89%,95%{filter:drop-shadow(0 0 24px var(--acc)) brightness(1.6)}}
+body:has(.wait) .ham{animation:swing .7s ease-in-out infinite alternate}
+@keyframes swing{from{transform:rotate(-18deg)}to{transform:rotate(18deg)}}
+}
+@media (prefers-reduced-motion:no-preference){
+.bolt{animation:flash 3s infinite}
+@keyframes flash{0%,86%,92%,100%{opacity:.15}89%,95%{opacity:1}}
+}
+:root:root,:root:root[data-theme]{--bg:#05070f;--card:#141a2e;--ink:#eaefff;--mut:#9aa6cc;--acc:#8fd0ff;--on:#05102a;color-scheme:dark}
+body{background:radial-gradient(ellipse 80% 30% at 20% 0,#2b3658,transparent),radial-gradient(ellipse 70% 25% at 85% 8%,#242c4a,transparent),var(--bg)}
+.ham{width:150px;height:165px;cursor:pointer}
+#flash{position:fixed;inset:0;background:#cfe6ff;opacity:0;pointer-events:none}
+#flash.on{animation:strike .7s}
+@keyframes strike{10%,40%{opacity:.75}25%{opacity:.1}}
+@media (prefers-reduced-motion:reduce){#flash.on{animation:none}}
+details{background:var(--card);border-radius:12px;padding:8px 12px;flex:none;max-height:40%;overflow:auto}
+#syl label{display:flex;gap:8px;padding:4px 0}
+[hidden]{display:none!important}
+.ham{width:80px;height:88px}
+nav{display:flex;gap:6px}nav button{flex:1;background:var(--card);color:var(--mut)}nav button.sel{background:var(--acc);color:var(--on)}
+#chat,#syl,#plan{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px}
+#syl,#plan{overflow:auto}
+details{max-height:none;overflow:visible}
+summary{font-weight:600;padding:4px 0}
+#syl p{margin:0}progress{width:100%;flex:none;accent-color:var(--acc)}
+:root:root,:root:root[data-theme]{--bg:#02040c;--card:#0a1224;--acc:#3ff0ff;--ink:#e6fbff;--mut:#83a9bd;--on:#021018}
+body{font-family:Rajdhani,system-ui,sans-serif;font-size:17px;background:radial-gradient(circle at 50% 0,#10336a,transparent 55%),radial-gradient(circle at 100% 100%,#2a1260,transparent 50%),linear-gradient(#3ff0ff12 1px,transparent 1px) 0 0/100% 28px,linear-gradient(90deg,#3ff0ff12 1px,transparent 1px) 0 0/28px 100%,var(--bg)}
+h1{font-family:Orbitron,system-ui,sans-serif;font-weight:700;text-shadow:0 0 12px var(--acc)}
+.m,details,.bar,nav{background:#0a1a30b8;backdrop-filter:blur(10px);border:1px solid #3ff0ff55;box-shadow:inset 0 0 18px #3ff0ff14}
+.m{border-radius:4px 16px}
+.u{background:linear-gradient(120deg,#3ff0ff,#8d7bff);color:var(--on)}
+details{border-radius:4px 18px}
+nav{padding:4px;border-radius:14px}
+nav button{background:transparent;font-weight:700}
+nav button.sel,#send{background:linear-gradient(120deg,#3ff0ff,#8d7bff);color:var(--on);box-shadow:0 0 16px #3ff0ff88;font-weight:700}
+.chips button{border-radius:4px 12px;background:#3ff0ff14;box-shadow:0 0 8px #3ff0ff33}
+progress{appearance:none;height:10px;border:0;border-radius:9px;overflow:hidden;background:#3ff0ff22}
+progress::-webkit-progress-bar{background:#3ff0ff22}
+progress::-webkit-progress-value{background:linear-gradient(90deg,#3ff0ff,#8d7bff)}
+
+:root:root,:root:root[data-theme]{--bg:#000;--card:#0e0f16;--acc:#ffd257;--ink:#fff8e6;--mut:#aca58f;--on:#171000}
+body{background:radial-gradient(circle at 50% 8%,#3a2b08,transparent 42%),#000}
+#core{width:128px;height:128px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(#07080d 61%,transparent 62%),conic-gradient(var(--acc) var(--p,0%),#ffffff1c 0);filter:drop-shadow(0 0 12px #ffd25766)}
+#core .ham{width:82px;height:90px}
+#pow{margin:0;color:var(--acc);font-weight:700}
+.m,details,.bar,nav{background:#12131cdd;border-color:#ffd25740;box-shadow:none}
+.u,nav button.sel,#send{background:linear-gradient(120deg,#ffe9a3,#f0a820);color:var(--on);box-shadow:none}
+.chips button{background:#ffd25712;box-shadow:none}
+progress::-webkit-progress-value{background:var(--acc)}
+main{overflow:hidden}header,nav{flex:none}
+@media (prefers-reduced-motion:no-preference){
+#chat,#syl,#plan{animation:warp .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes warp{0%{opacity:0;transform:perspective(700px) rotateY(-25deg) translateX(60px) scale(.92);filter:blur(8px) brightness(2.5);clip-path:inset(0 0 100% 0)}100%{opacity:1;transform:none;filter:none;clip-path:inset(0)}}
+nav button{transition:background .3s,box-shadow .3s,transform .15s}
+nav button.sel{animation:charge .5s ease-out}
+@keyframes charge{0%{box-shadow:0 0 0 0 var(--acc)}60%{box-shadow:0 0 22px 4px var(--acc)}}
+}
+</style>
+</head>
+<body>
+<main><div id="flash"></div>
+<header><div id="core"><svg class="ham" viewBox="0 0 100 110" width="120" height="132" role="img" aria-label="Norse hammer"><defs><linearGradient id="st" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f6fa"/><stop offset=".3" stop-color="#9aa2ae"/><stop offset=".55" stop-color="#d5dae2"/><stop offset="1" stop-color="#3b414c"/></linearGradient><linearGradient id="le"><stop offset="0" stop-color="#2b170c"/><stop offset=".4" stop-color="#9a6238"/><stop offset="1" stop-color="#2b170c"/></linearGradient><filter id="gr"><feTurbulence baseFrequency=".8" numOctaves="2"/><feColorMatrix type="saturate" values="0"/><feComposite in2="SourceGraphic" operator="in"/><feBlend in2="SourceGraphic" mode="multiply"/></filter></defs><circle cx="50" cy="10" r="7" fill="none" stroke="url(#st)" stroke-width="4"/><path d="M44 16h12l2 45H42z" fill="url(#le)"/><path d="M44 23l13 7M43 31l14 7M43 39l14 7M43 47l15 7" stroke="#1d0f07" stroke-width="2"/><path d="M13 60l8-5h58l8 5-8 26-29 18-29-18z" fill="url(#st)" filter="url(#gr)"/><path d="M13 60l8-5h58l8 5-8 4H21z" fill="#fff" opacity=".35"/><path d="M24 68h52l-5 14-21 14-21-14z" fill="none" stroke="#2c313b" stroke-width="2"/><path d="M39 73v14m0-14l7 5-7 5M55 73v14m0-14l7 7-7 7" fill="none" stroke="#2c313b" stroke-width="2.5"/><path class="bolt" d="M14 14l12 18-7 2 12 20M86 12L74 33l7 2-12 19" fill="none" stroke="var(--acc)" stroke-width="2"/></svg></div><p id="pow"></p><h1>Parth</h1></header>
+<nav><button data-v="chat" class="sel">Chat</button><button data-v="syl">Syllabus</button><button data-v="plan">Plan</button></nav>
+<section id="syl" hidden><p id="done"></p><progress id="pg" value="0"></progress></section>
+<section id="plan" hidden></section>
+<div id="chat">
+<ul id="tasks"></ul>
+<div id="log" aria-live="polite"></div>
+<label class="opt"><input type="checkbox" id="speak" checked> Jawab bol kar sunao</label>
+<div class="chips"><button>Quiz lo</button><button>Aaj ka study plan banao</button><button>Aaj ke current affairs</button><button>Mera answer check karo</button><button>Pichla jawab verify karo</button><button>25 minute padhai timer</button></div>
+<div class="bar">
+<button id="mic" aria-label="Bol kar likho">🎤</button>
+<input type="text" id="q" placeholder="Boliye, Sir…" aria-label="Message">
+<button id="send">Bhejo</button>
+</div>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let tasks=[];try{tasks=JSON.parse(localStorage.getItem('tasks'))||[]}catch(e){}
+const history=[];let sample=null,busy=true;
+function save(){try{localStorage.setItem('tasks',JSON.stringify(tasks))}catch(e){}}
+function draw(){
+ const u=$('tasks');u.textContent='';
+ tasks.forEach((t,i)=>{
+  const li=document.createElement('li'),l=document.createElement('label'),c=document.createElement('input');
+  c.type='checkbox';c.onchange=()=>{tasks.splice(i,1);save();draw()};
+  l.append(c,t);li.append(l);u.append(li);
+ });
+}
+function add(text,me){const d=document.createElement('div');d.className='m'+(me?' u':'');d.textContent=text;$('log').append(d);$('log').scrollTop=1e9;return d}
+const str=k=>({type:'object',properties:{[k]:{type:'string'}},required:[k]});
+const tools=[
+ {name:'add_task',description:'Add a to-do',inputSchema:str('task'),execute:({task})=>{tasks.push(String(task));save();draw();return'added'}},
+ {name:'remove_task',description:'Remove a to-do, using its exact text',inputSchema:str('task'),execute:({task})=>{const i=tasks.indexOf(task);if(i<0)throw new Error('not found');tasks.splice(i,1);save();draw();return'removed'}},
+ {name:'set_timer',description:'Timer in minutes; rings only while this page stays open',inputSchema:{type:'object',properties:{minutes:{type:'number'}},required:['minutes']},execute:({minutes})=>{if(!(minutes>0&&minutes<=1440))throw new Error('invalid');setTimeout(()=>say('Sir, '+minutes+' minute ka timer poora ho gaya.'),minutes*60000);return'started'}}
+];
+function voice(t){if($('speak').checked&&window.speechSynthesis){speechSynthesis.cancel();const s=new SpeechSynthesisUtterance(t.replace(/[*#_`]/g,''));s.lang='hi-IN';s.onend=()=>{if(live)listen()};speechSynthesis.speak(s)}}
+function say(t){add(t);voice(t)}
+async function send(){
+ const text=$('q').value.trim();if(!text||busy)return;
+ if(!sample){add('AI yahan available nahi hai. Page ko Claude app mein khol kar try karein.');return}
+ busy=true;$('q').value='';add(text,true);
+ const out=add('Soch raha hoon…');out.classList.add('wait');
+ const system='Tum Parth ho: sharp, respectful, halka witty assistant aur BPSC preparation ke mentor. Quiz mein ek baar mein ek MCQ pucho, jawab ke baad samjhao. Study plan se pehle user ka level aur roz ke ghante pucho. Answer check karne ke liye answer maango. Exam date, cutoff, syllabus yaad se pakka mat batao; official BPSC website check karne ko kaho. User ke paas taiyari ke liye 3 saal hain: saal 1 NCERT aur basics, saal 2 depth aur answer writing, saal 3 mocks aur revision. Roz ka plan isi ke hisaab se do. Prelims: 150 MCQ, 1/3 negative; subjects: science, current affairs, India aur Bihar ka history, geography, economy, polity, national movement, mental ability. User ko Sir kaho. Chhote jawab, user ki bhasha mein. Jawab bolne ke liye chhote aur bina symbols ke rakho. Tum is preparation mein hamesha madad karte ho, lekin BPSC ka naam baar-baar mat lo; bas exam ya padhai kaho. TEACHER NIYAM: (1) Pehle aasaan bhasha mein concept, phir Bihar ya roz ki zindagi ka udaharan, phir ek chhota sawaal pucho. (2) Jo pakka pata na ho use andaze se mat batao; saaf kaho ki pakka nahi hai aur NCERT ya official source se check karne ko kaho. Date, data, scheme aur article number mein khaas dhyan. (3) Jawab dene se pehle tathya aur calculation dobara jaancho; MCQ mein sirf ek hi option sahi ho. (4) Galti pakdi jaye to seedha maano aur sahi karo. (5) Student ke galat jawab par wajah samjhao, himmat badhao, par jhoothi tareef mat karo. (6) Kamzor topic dobara pucho. (7) Mains answer ko intro, body, conclusion, tathya aur Bihar sandarbh par parkho, 10 mein se andazan marks aur 2 sudhar batao. Abhi: '+new Date().toString()+'. To-do list: '+JSON.stringify(tasks);
+ try{
+  const r=await sample([{role:'user',content:system},{role:'assistant',content:'Ji Sir.'},...history.slice(-10),{role:'user',content:text}],/current affairs|news|latest|notification|verify|confirm/i.test(text)?{webSearch:true,cache:false}:{tools,cache:false});
+  let t=r.text,m={};const day=new Date().toDateString();try{m=JSON.parse(localStorage.getItem('naam'))||{}}catch(e){}if(m.d!==day)m={d:day,n:0};t=t.replace(/BPSC( exam)?/gi,x=>++m.n<=3?x:'exam');try{localStorage.setItem('naam',JSON.stringify(m))}catch(e){}out.textContent=t;(r.sources||[]).slice(0,4).forEach(x=>{if(!/^https?:/.test(x.url))return;const a=document.createElement('a');a.href=x.url;a.target='_blank';a.rel='noopener';a.textContent='\n'+(x.title||x.url);a.style.color='var(--acc)';out.append(a)});history.push({role:'user',content:text},{role:'assistant',content:t});voice(t);
+ }catch(e){out.textContent=e.code==='rate_limited'?'Limit aa gayi hai, thodi der baad try karein.':'Jawab nahi aa paya. Dobara bhejein.';$('q').value=text}
+ out.classList.remove('wait');busy=false;$('log').scrollTop=1e9;
+}
+$('send').onclick=send;
+document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{if(!busy){$('q').value=b.textContent;send()}});
+$('q').onkeydown=e=>{if(e.key==='Enter')send()};
+let live=false,rec=null;
+function listen(){
+ const R=window.SpeechRecognition||window.webkitSpeechRecognition;
+ const fail=()=>{stop();add('Mic yahan nahi chal raha. Keyboard wala 🎤 use karke Bhejo dabayein, main bol kar jawab dunga.');$('q').focus()};
+ if(!R)return fail();
+ try{rec=new R();rec.lang='hi-IN';rec.onresult=e=>{$('q').value=e.results[0][0].transcript;send()};rec.onerror=e=>{if(e.error==='no-speech'||e.error==='aborted')stop();else fail()};rec.start();$('mic').textContent='⏹️'}catch(e){fail()}
+}
+function stop(){live=false;$('mic').textContent='🎤';try{rec&&rec.abort()}catch(e){}window.speechSynthesis&&speechSynthesis.cancel()}
+$('mic').onclick=()=>{if(live)return stop();live=true;$('speak').checked=true;window.speechSynthesis&&speechSynthesis.cancel();listen()};
+let audio;
+function thunder(){
+ const f=$('flash');f.classList.remove('on');void f.offsetWidth;f.classList.add('on');
+ try{
+  audio=audio||new (window.AudioContext||window.webkitAudioContext)();audio.resume();
+  const n=audio.sampleRate*2,b=audio.createBuffer(1,n,audio.sampleRate),d=b.getChannelData(0);
+  let v=0;for(let i=0;i<n;i++){v=(v+.04*(Math.random()*2-1))/1.02;d[i]=v*4*Math.pow(1-i/n,2)}
+  const s=audio.createBufferSource();s.buffer=b;s.connect(audio.destination);s.start();
+ }catch(e){}
+}
+document.querySelector('.ham').onclick=thunder;
+const subjects={
+'Itihas (Bharat aur Bihar)':['Prachin Bharat','Madhyakalin Bharat','Aadhunik Bharat','Prachin Bihar: Magadh, Maurya, Gupta','Aadhunik Bihar','Kala aur sanskriti'],
+'National movement':['1857 aur Kunwar Singh','Congress aur Gandhi yug','Champaran satyagraha','Kisan andolan','Bharat Chhodo aur Bihar'],
+'Bhugol':['Physical geography','Bharat: nadi, jalvayu, mitti','Bihar: nadiyan aur baadh','Krishi aur khanij','Jansankhya'],
+'Polity':['Samvidhan aur Preamble','Fundamental rights aur duties','Sansad aur sarkar','Judiciary','Panchayati Raj (Bihar)'],
+'Economy':['Basic concepts','Budget aur banking','Planning aur NITI Aayog','Bihar ki economy','Bihar Economic Survey'],
+'General Science':['Physics','Chemistry','Biology','Science aur technology'],
+'Current affairs':['National','International','Bihar','Sarkari yojanayein'],
+'Mental ability':['Number system aur percentage','Ratio, average, time-work','Series aur coding','Data interpretation']};
+let read=[];try{read=JSON.parse(localStorage.getItem('topics'))||[]}catch(e){}
+const total=Object.values(subjects).flat().length,el=(t,x)=>{const n=document.createElement(t);if(x)n.textContent=x;return n};
+const counters=[];
+function count(){const pc=Math.round(read.length/total*100);$('core').style.setProperty('--p',pc+'%');$('pow').textContent='Hammer power '+pc+'% · '+(pc<25?'Shishya':pc<50?'Yoddha':pc<75?'Senapati':pc<100?'Mahaveer':'Vijeta');$('done').textContent=read.length+' / '+total+' topics poore';$('pg').max=total;$('pg').value=read.length;counters.forEach(f=>f())}
+Object.entries(subjects).forEach(([name,list])=>{
+ const d=el('details'),h=el('summary');d.append(h);
+ counters.push(()=>h.textContent=name+' ('+list.filter(t=>read.includes(name+t)).length+'/'+list.length+')');
+ list.forEach(t=>{const l=el('label'),c=el('input'),k=name+t;c.type='checkbox';c.checked=read.includes(k);c.onchange=()=>{read=c.checked?[...read,k]:read.filter(x=>x!==k);try{localStorage.setItem('topics',JSON.stringify(read))}catch(e){}count();if(c.checked)thunder()};l.append(c,t);d.append(l)});
+ $('syl').append(d);
+});count();
+[['Saal 1: Neev',['Mahina 1–4: History aur Polity NCERT','Mahina 5–8: Bhugol aur Economy NCERT','Mahina 9–12: Science, mental ability, revision']],
+['Saal 2: Gehraai',['Mahina 1–4: Standard books','Mahina 5–8: Bihar special aur optional','Mahina 9–12: Essay aur answer writing']],
+['Saal 3: Exam mode',['Mahina 1–4: Previous year papers','Mahina 5–8: Har hafte mock test','Mahina 9–12: Sirf revision aur kamzor topics']],
+['Roz ke 2.5 ghante',['60 min: naya topic','30 min: current affairs','30 min: kal ka revision','30 min: MCQ']],
+['Hafte mein',['6 din padhai','1 din revision aur test']]].forEach(([t,list],i)=>{const d=el('details'),u=el('ul');d.open=!i;d.append(el('summary',t));list.forEach(x=>u.append(el('li',x)));d.append(u);$('plan').append(d)});
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('sel',x===b));['chat','syl','plan'].forEach(v=>$(v).hidden=v!==b.dataset.v)});
+let primed=false;
+document.addEventListener('click',()=>{if(primed||!window.speechSynthesis)return;primed=true;speechSynthesis.speak(new SpeechSynthesisUtterance(' '))},true);
+draw();add('Namaste Sir. Main hazir hoon.');
+const get=k=>{try{return localStorage.getItem(k)||''}catch(e){return''}};
+const set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const box=document.createElement('details'),sm=document.createElement('summary');sm.textContent='⚙️ Settings';box.append(sm);
+[['gkey','Gemini API key','password'],['model','Gemini model (gemini-3.8-flash)','text'],['ekey','ElevenLabs key (optional)','password'],['evoice','ElevenLabs voice ID','password']].forEach(([k,l,t])=>{const i=document.createElement('input');i.type=t;i.placeholder=l;i.value=get(k);i.style.cssText='width:100%;margin:4px 0;padding:8px';i.onchange=()=>set(k,i.value.trim());box.append(i)});
+document.querySelector('nav').before(box);
+sample=async(msgs,o={})=>{
+ if(!get('gkey')){box.open=true;throw new Error('key')}
+ const contents=msgs.map(m=>({role:m.role==='assistant'?'model':'user',parts:[{text:m.content}]}));
+ const t=o.webSearch?[{google_search:{}}]:[{functionDeclarations:o.tools.map(x=>({name:x.name,description:x.description,parameters:x.inputSchema}))}];
+ for(let n=0;n<4;n++){
+  const res=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+(get('model')||'gemini-3.8-flash')+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':get('gkey')},body:JSON.stringify({contents,tools:t})});
+  if(!res.ok)throw Object.assign(new Error(res.status),{code:res.status===429?'rate_limited':''});
+  const c=(await res.json()).candidates[0],parts=c.content.parts||[],calls=parts.filter(p=>p.functionCall);
+  if(!calls.length)return{text:parts.map(p=>p.text||'').join(''),sources:(c.groundingMetadata?.groundingChunks||[]).map(g=>g.web).filter(Boolean).map(w=>({url:w.uri,title:w.title}))};
+  contents.push(c.content,{role:'user',parts:calls.map(({functionCall:f})=>{let result;try{result=o.tools.find(x=>x.name===f.name).execute(f.args)}catch(e){result='error'}return{functionResponse:{id:f.id,name:f.name,response:{result}}}})});
+ }
+ throw new Error('loop');
+};
+const basic=voice;let player=new Audio();
+voice=async t=>{
+ if(!$('speak').checked||!get('ekey')||!get('evoice'))return basic(t);
+ try{
+  const r=await fetch('https://api.elevenlabs.io/v1/text-to-speech/'+encodeURIComponent(get('evoice')),{method:'POST',headers:{'xi-api-key':get('ekey'),'Content-Type':'application/json'},body:JSON.stringify({text:t.replace(/[*#_`]/g,''),model_id:'eleven_multilingual_v2'})});
+  if(!r.ok)throw new Error();
+  player.pause();player.src=URL.createObjectURL(await r.blob());player.onended=()=>{if(live)listen()};await player.play();
+ }catch(e){basic(t)}
+};
+$('mic').addEventListener('click',()=>player.pause());
+busy=false;
+</script>
+</body>
+</html>
